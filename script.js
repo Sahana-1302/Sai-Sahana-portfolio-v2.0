@@ -973,7 +973,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const META = {
     ds: { title: 'Sai Sahana | Data Science & AI Engineer',
           roles: ['Data Analyst', 'Data Scientist', 'AI Engineer', 'Machine Learning Engineer', 'Prompt Engineer'] },
-    fs: { title: 'Sai Sahana |  Full Stack Developer',
+    fs: { title: 'Sai Sahana | Python & Java Full Stack Developer',
           roles: ['Full Stack Developer', 'Python Developer', 'Java Developer', 'Backend Engineer', 'Web Developer'] }
   };
 
