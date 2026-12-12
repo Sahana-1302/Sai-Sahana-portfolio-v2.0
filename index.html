@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en" data-role="fs" data-palette="lavender">
+<head>
+  <!-- Basic page setup: text encoding and responsive scaling for phones. -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sai Sahana | Full Stack Developer &amp; Data Science</title><meta name="theme-color" content="#0B1220">
+  <!-- Fonts: Sora (headings) and IBM Plex Sans (body text) from Google Fonts. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Font Awesome: the icon library used for every icon on the page. -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- Our styles (see style.css). -->
+  <link rel="stylesheet" href="style.css?v=4" />
+  <!-- Runs immediately, before the page is drawn: re-applies the saved palette and mode
+       (Data Science / Full Stack) so there is no flash of the wrong look. -->
+  <script>try{var p=localStorage.getItem("palette3");if(p)document.documentElement.dataset.palette=p;var r=localStorage.getItem("role2");if(r==="ds"||r==="fs")document.documentElement.dataset.role=r}catch(e){}</script>
+</head>
+<body>
+  <!-- TOP BAR: brand, section links, palette dropdown and cursor-style menu. -->
+  <header class="topbar">
+    <a class="brand" href="#home">Sai Sahana<span>.</span></a>
+    <!-- Section links. The link of the section in view is highlighted by script.js. -->
+    <nav id="nav">
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#analytics">Charts</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <!-- Right side of the bar: two dropdown menus. Their lists are filled in by script.js. -->
+    <div class="tools">
+    <!-- Color palette dropdown (13 palettes; Cream is the default). -->
+    <div class="palette-menu">
+        <button class="pal-btn" id="paletteBtn" aria-haspopup="true" aria-expanded="false" aria-controls="paletteList" aria-label="Color palette menu" title="Color palette"><span class="pal-sw" id="palSw"></span><i class="fas fa-chevron-down"></i></button>
+        <ul class="menu-list pal-list" id="paletteList" role="menu" aria-label="Color palette" hidden></ul>
+      </div>
+      <!-- The 3-dot button: opens the list of cursor styles. -->
+      <div class="cursor-menu">
+        <button class="menu-btn" id="cursorBtn" aria-haspopup="true" aria-expanded="false" aria-controls="cursorList" aria-label="Cursor style menu" title="Cursor style"><span></span><span></span><span></span></button>
+        <ul class="menu-list" id="cursorList" role="menu" aria-label="Cursor style" hidden></ul>
+      </div>
+      <!-- Menu button: only visible on phones, where it opens the list of page links (the menu is not squeezed into the header) -->
+      <button type="button" class="menu-btn nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- FULL-SCREEN PHOTO: hidden until you click the profile photo. -->
+  <div class="fullscreen-modal" id="fullscreenModal">
+    <button class="close-btn" id="closeBtn" aria-label="Close">&times;</button>
+    <img src="./assests/sai sahana pic.jpeg" alt="Sai Sahana" class="fullscreen-image" />
+    <div class="fullscreen-name">Sai Sahana</div>
+  </div>
+
+  <!-- MAIN CONTENT.
+       Elements with data-role-only="ds" show only in Data Science mode, and data-role-only="fs"
+       only in Full Stack mode. The switch in the hero changes <html data-role> and CSS does the rest. -->
+  <main>
+    <!-- HERO: big title, mode switch, typing roles, buttons, photo and chart/code card. -->
+    <section id="home" class="hero">
+      <div class="hero-text">
+        <!-- MODE SWITCH: Data Science / Full Stack. Each button has a pop-up card (.role-pop) shown on hover. -->
+        <div class="role-pick">
+          <div class="role-switch" role="group" aria-label="Choose portfolio focus">
+            <button type="button" data-role="ds" aria-pressed="false" aria-label="Data Science"><i class="fas fa-chart-line"></i>Data Science<span class="role-pop" aria-hidden="true"><b>Data Science</b><small>Python, SQL, machine learning, dashboards and AI apps</small><em></em></span></button>
+            <button type="button" data-role="fs" aria-pressed="true" aria-label="Full Stack"><i class="fas fa-layer-group"></i>Full Stack<span class="role-pop" aria-hidden="true"><b>Full Stack Developer</b><small>Python, HTML, CSS, JavaScript, Flask, MySQL</small><em></em></span></button>
+          </div>
+          <span>Switch portfolio focus</span>
+        </div>
+        <p class="hello">Hi, I'm Sai Sahana.</p>
+        <!-- Big hero title: one version per mode. -->
+        <h1 class="hero-big"><span data-role-only="ds">Data<br>Science</span><span data-role-only="fs">Full Stack<br>Developer</span></h1>
+        <p class="hero-sub"><span data-role-only="ds">I turn raw data into decisions and models into products.</span><span data-role-only="fs">I build end-to-end web apps with Python and Java: APIs, databases and clean front ends.</span></p>
+        <!-- The typing effect writes job titles into the <span id="dynamicRoles">. -->
+        <div class="dynamic-roles"><span id="dynamicRoles"></span><i class="cursor"></i></div>
+        <p class="lead"><span data-role-only="ds">Information Science graduate focused on data analytics, machine learning and applied AI.</span><span data-role-only="fs">Information Science graduate building full stack web apps with Python, Java and modern JavaScript.</span></p>
+        <div class="cta">
+          <a class="btn primary" href="./assests/saisahana414.pdf" download>Download resume</a>
+          <a class="btn" href="#projects">See projects</a>
+        </div>
+      </div>
+
+      <!-- Right side of the hero: profile photo plus a floating card. -->
+      <div class="hero-visual">
+        <!-- Profile photo (note: the folder is spelled "assests" in your project; keep the name consistent). -->
+        <img src="./assests/sai sahana pic.jpeg" alt="Sai Sahana" class="profile-image" id="profileImage" title="Click to enlarge" />
+      </div>
+    </section>
+
+    <!-- ABOUT: two paragraphs and three stat cards, one set per mode. Numbers count up when scrolled into view. -->
+    <section id="about">
+      <h2>About me</h2>
+      <div class="about-grid" data-role-only="ds">
+        <p>Recent Bachelor of Engineering graduate in Information Science with a strong foundation in software development, database management and problem-solving. I enjoy cleaning messy datasets, finding the story in them, and building models and dashboards that people can act on.</p>
+        <p>I'm learning and building across the data stack: SQL and Python for analysis, scikit-learn and deep learning for modelling, Power BI for reporting, and LLM tools for AI-powered applications. I'm looking for an entry-level role in data analytics, data science or AI engineering.</p>
+      </div>
+      <div class="about-grid" data-role-only="fs">
+        <p>Recent Bachelor of Engineering graduate in Information Science with a strong foundation in software development, database management and problem-solving. I build full stack web applications with Python and Java: REST APIs, relational databases and clean, responsive front ends.</p>  
+        <p>I'm comfortable across the stack: Django, Flask and FastAPI on the Python side, Spring Boot on the Java side, and HTML, CSS, JavaScript and React in the browser. I'm looking for an entry-level role as a full stack developer.</p>
+      </div>
+      <div class="stats" data-role-only="ds">
+        <div><b>B.E.</b><span>Information Science</span></div>
+        <div><b>6+</b><span>Data &amp; AI projects</span></div>
+        <div><b>3</b><span>Focus areas: Analytics, ML, GenAI</span></div>
+      </div>
+      <div class="stats" data-role-only="fs">
+        <div><b>B.E.</b><span>Information Science</span></div>
+        <div><b>3</b><span>Web projects</span></div>
+        <div><b>2</b><span>Backend languages: Python
+
+        </span></div>
+      </div>
+    </section>
+
+    <!-- EDUCATION: timeline on the left, certificates on the right. Hovering a certificate shows a small preview (image from assests/certificates/); the eye button opens the original. -->
+    <section id="education">
+      <h2>Education &amp; Certifications</h2>
+      <p class="section-note">Hover a certificate for a preview, or open the original.</p>
+      <div class="edu-grid">
+        <ol class="timeline">
+          <li><span class="when">2022 – 2026</span><h3>B.E. in Information Science</h3><p>Rao Bahadur Y. Mahabaleswarappa Engineering College.</p></li>
+          <li>
+            <span class="when"> Aug 2025 – Jan 2026 · Home</span>
+            <h3>Electricity Bill Monitoring</h3>
+            <ul class="edu-points">
+              <li>A project to enhance the functionality of normal electricity meters.</li>
+              <li>Built a smart monitoring system to track real-time electricity use and estimate monthly bills.</li>
+              <li>Created an interactive dashboard for daily, weekly and monthly energy usage.</li>
+              <li>Added appliance-wise tracking, cost estimation, high-consumption alerts and notifications.</li>
+            </ul>
+          </li>
+          <li>
+            <span class="when">Feb 2026 – May 2026 · Bangalore, India</span>
+            <h3>VTU Internship | iGeeks Technologies | Full Stack Development Intern </h3>
+            <ul class="edu-points">
+              <li>Completed a 3-month industry-oriented internship in full stack development.</li>
+              <li>Hands-on experience with HTML, CSS, JavaScript, React.js and Node.js.</li>
+              <li>Built practical projects, including an Expense Tracker and website clones.</li>
+              <li>Improved frontend and backend skills, debugging and problem-solving.</li>
+            </ul>
+          </li>
+          <li>
+            <span class="when">Ongoing · Bengaluru, India</span>
+            <h3>DataMites | AI Engineer Program (Ongoing)</h3>
+            <ul class="edu-points">
+              <li><b>Program progress:</b> Pursuing a 10-month, 400+ hour AI Engineer program (IABAC and NASSCOM-aligned) with live training and capstone projects.</li>
+              <li><b>Skills covered:</b> Python, Statistics, Machine Learning, Feature Engineering, SQL and MongoDB, Git, and Business Intelligence tools.</li>
+              <li><b>Upcoming focus:</b> Deep Learning, Computer Vision, NLP, Generative AI, and Agentic AI.</li>
+            </ul>
+          </li>
+        </ol>
+        <ul class="certs" aria-label="Certifications">
+
+          <li class="cert" data-preview="./assests/certificates/Frontend Development-Certificate_page-0001.jpg" data-title="Frontend Development-Certificate" data-issuer="Oneroadmap">
+            <i class="fas fa-certificate"></i>
+            <div><b>Frontend Development-Certificate</b><span>Oneroadmap</span></div>
+            <a class="cert-eye" href="./assests/certificates/Frontend Development-Certificate.pdf" target="_blank" rel="noopener" aria-label="View original certificate: The Complete Full-Stack Web Development Bootcamp" title="View original"><i class="fas fa-eye"></i></a>
+          </li>
+
+            <li class="cert" data-preview="./assests/certificates/novitech certificate_page-0001.jpg" data-title="30 Days MasterClass in Full Stack Development" data-issuer="Novitech">
+            <i class="fas fa-certificate"></i>
+            <div><b>30 Days MasterClass in Full Stack Development</b><span>Novitech</span></div>
+            <a class="cert-eye" href="./assests/certificates/novitech certificate.pdf" target="_blank" rel="noopener" aria-label="View original certificate: 30 Days MasterClass in Full Stack Development" title="View original"><i class="fas fa-eye"></i></a>
+          </li>
+
+          <li class="cert" data-preview="./assests/certificates/iGeeks Bridging Technology.jpeg" data-title="Full Stack Developer Internship" data-issuer="iGeeks Bridging Technology" data-extra="USN : 3VC22IS056">
+            <i class="fas fa-certificate"></i>
+            <div><b>Full Stack Developer Internship</b><span>iGeeks Bridging Technology</span><span>USN : 3VC22IS056</span></div>
+            <a class="cert-eye" href="./assests/certificates/iGeeks Bridging Technology.pdf" target="_blank" rel="noopener" aria-label="View original certificate: Full Stack Developer Internship" title="View original"><i class="fas fa-eye"></i></a>
+          </li>
+
+        </ul>
+      </div>
+    </section>
+
+    <!-- SKILLS: grouped chips. Edit the <li> items to change your skills. -->
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="skill-groups" data-role-only="ds">
+        <div class="skill-group">
+          <h3>Programming &amp; databases</h3>
+          <ul>
+            <li><i class="fab fa-python"></i>Python</li>
+            <li><i class="fas fa-database"></i>SQL</li>
+            <li><i class="fab fa-js"></i>JavaScript</li>
+            <li><i class="fab fa-html5"></i>HTML &amp; CSS</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Data analytics</h3>
+          <ul>
+            <li><i class="fas fa-table"></i>Pandas &amp; NumPy</li>
+            <li><i class="fas fa-chart-column"></i>Power BI</li>
+            <li><i class="fas fa-file-excel"></i>Excel</li>
+            <li><i class="fas fa-chart-pie"></i>Matplotlib &amp; Seaborn</li>
+            <li><i class="fas fa-broom"></i>Data cleaning &amp; EDA</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Machine learning &amp; AI</h3>
+          <ul>
+            <li><i class="fas fa-brain"></i>scikit-learn</li>
+            <li><i class="fas fa-network-wired"></i>TensorFlow / PyTorch</li>
+            <li><i class="fas fa-comments"></i>LLMs &amp; prompt engineering</li>
+            <li><i class="fas fa-book-open"></i>NLP basics</li>
+            <li><i class="fas fa-magnifying-glass-chart"></i>Model evaluation</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Tools</h3>
+          <ul>
+            <li><i class="fas fa-book"></i>Jupyter</li>
+            <li><i class="fab fa-github"></i>Git &amp; GitHub</li>
+            <li><i class="fas fa-pen-ruler"></i>Figma</li>
+          </ul>
+        </div>
+      </div>
+      <div class="skill-groups" data-role-only="fs">
+        <div class="skill-group">
+          <h3>Backend</h3>
+          <ul>
+            <li><i class="fab fa-python"></i>Python</li>
+            <li><i class="fas fa-flask"></i>Flask</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Programming</h3>
+          <ul>  
+            <li><i class="fab fa-html5"></i>HTML &amp; CSS</li>
+            <li><i class="fab fa-js"></i>JavaScript</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Databases</h3>
+          <ul>
+            <li><i class="fas fa-database"></i>MySQL</li>
+            <li><i class="fas fa-database"></i>SQLite3</li>
+            <li><i class="fas fa-table-cells"></i>MySQL Workbench</li>
+            <li><i class="fas fa-leaf"></i>MongoDB</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Tools</h3>
+          <ul>
+            <li><i class="fab fa-figma"></i>Figma</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHARTS: skill bars, radar and the project-mix donut.
+         The empty containers here are filled in by script.js (initBars, initRadar, initDonut). -->
+    <section id="analytics">
+      <h2>Skills in numbers</h2>
+      <p class="section-note">Skill levels are self-assessed. The project mix is counted from the projects below.</p>
+      <div class="charts-grid">
+        <div class="chart-panel"><div class="panel-head"><h3>Skill proficiency</h3><span>self-assessed</span></div><div id="skillBars" class="bars"></div></div>
+        <div class="chart-panel"><div class="panel-head"><h3>Strength profile</h3><span>by domain</span></div><svg id="radar" class="radar" viewBox="-45 0 310 220" role="img" aria-label="Radar chart of skill domains"></svg></div>
+        <div class="chart-panel"><div class="panel-head"><h3>Project mix</h3><span>hover to explore</span></div><div class="donut-wrap"><svg id="donut" class="donut" viewBox="0 0 36 36" role="img" aria-label="Donut chart of projects by category"></svg><ul id="donutLegend" class="legend"></ul></div></div>
+      </div>
+    </section>
+
+    <!-- PROJECTS: filter buttons plus a card per project. -->
+    <section id="projects">
+      <h2>Projects</h2>
+      <!-- Filter buttons are generated by script.js from the .tag text on the cards. -->
+      <div class="filters" id="filters" role="group" aria-label="Filter projects by category"></div>
+      <p class="section-note" data-role-only="ds">Machine learning, NLP and generative AI projects, with source code on GitHub.</p>
+      <p class="section-note" data-role-only="fs">Everything here is my own work, with live links and GitHub repositories.</p>
+      <!-- Project cards. To add one, copy a card and change its text and links.
+           The tag (category) feeds both the filters and the donut chart. -->
+      <div class="projects-grid">
+
+        <!-- DATA SCIENCE projects: the first three are real (Football Salary, Video Games Sales, Plant Disease); the rest are samples. -->
+       <article class="project-card" data-role-only="ds">
+          <div class="project-top"><i class="fas fa-futbol"></i><span class="tag">Machine Learning</span></div>
+          <h3>Football Players Salary Prediction</h3>
+          <p class="project-desc">
+            <span class="short-text">A machine learning model that predicts a football player's salary from their stats and attributes. </span>
+            <span class="more-text" hidden>Covers data cleaning, feature engineering and comparing regression models, evaluated on a held-out test set.</span>
+            <button class="toggle-btn" aria-expanded="false">Read more</button>
+          </p>
+          <div class="stack"><span>Python</span><span>Pandas</span><span>scikit-learn</span></div>
+        </article>
+ 
+        <article class="project-card" data-role-only="ds">
+          <div class="project-top"><i class="fas fa-gamepad"></i><span class="tag">Machine Learning</span></div>
+          <h3>Video Games Sales Prediction</h3>
+          <p class="project-desc">
+            <span class="short-text">A machine learning model that predicts video game sales from features such as genre, platform and publisher. </span>
+            <span class="more-text" hidden>Covers data cleaning, feature engineering and comparing regression models using error metrics.</span>
+            <button class="toggle-btn" aria-expanded="false">Read more</button>
+          </p>
+          <div class="stack"><span>Python</span><span>Pandas</span><span>scikit-learn</span></div>
+        </article>
+ 
+        <article class="project-card" data-role-only="ds">
+          <div class="project-top"><i class="fas fa-leaf"></i><span class="tag">Generative AI Web Application</span></div>
+          <h3>Plant Disease Detector</h3>
+          <p class="project-desc">
+            <span class="short-text">A web application that uses generative AI to help identify plant diseases from a leaf photo. </span>
+            <span class="more-text" hidden>Users upload a photo of a plant leaf and get a likely diagnosis with care advice, shown in a simple web interface.</span>
+            <button class="toggle-btn" aria-expanded="false">Read more</button>
+          </p>
+          <div class="stack"><span>Python</span><span>Generative AI</span><span>Web app</span></div>
+        </article>
+ 
+        <article class="project-card" data-role-only="ds">
+          <div class="project-top"><i class="fas fa-newspaper"></i><span class="tag">NLP</span></div>
+          <h3>Fake and Original News Detection (Basic)</h3>
+          <p class="project-desc">
+            <span class="short-text">A basic NLP project that tells fake news from original news. </span>
+            <span class="more-text" hidden>The news text is cleaned and turned into numbers, then a classifier is trained to label each article as fake or original.</span>
+            <button class="toggle-btn" aria-expanded="false">Read more</button>
+          </p>
+          <div class="stack"><span>Python</span><span>NLP</span><span>Classification</span></div>
+        </article>
+
+        <!-- FULL STACK projects: all real, with live links and GitHub repositories. -->
+
+                <article class="project-card" data-role-only="fs">
+          <div class="project-top"><i class="fas fa-wallet"></i><span class="tag">Full-Stack Web Application</span></div>
+          <h3>Expense Tracker</h3>
+          <p class="project-desc">
+            <span class="short-text">A web app built with Python and FastAPI to record, track and organize daily income and expenses. </span>
+            <span class="more-text" hidden>Includes user authentication, full CRUD on transactions, a database, expense categories, and spending analysis. Built during my iGeeks Technologies internship (Feb – May 2026).</span>
+            <button class="toggle-btn" aria-expanded="false">Read more</button>
+          </p>
+          <div class="stack"><span>Python</span><span>FastAPI</span><span>Database</span></div>
+        </article>
+
+        <article class="project-card" data-role-only="fs">
+          <div class="project-top"><i class="fas fa-bolt"></i><span class="tag">Smart Monitoring System</span></div>
+          <h3>Electricity Bill Monitoring</h3>
+          <p class="project-desc">
+            <span class="short-text">A smart monitoring system that tracks real-time electricity use and estimates the monthly bill (Mar – Apr 2023). </span>
+            <span class="more-text" hidden>Adds an interactive dashboard for daily, weekly and monthly usage, appliance-wise tracking, cost estimation, and high-consumption alerts and notifications, extending the function of a normal electricity meter.</span>
+            <button class="toggle-btn" aria-expanded="false">Read more</button>
+          </p>
+          <div class="stack"><span>Dashboard</span><span>Cost estimation</span><span>Alerts</span></div>
+        </article>
+
+        <article class="project-card" data-role-only="fs">
+          <div class="project-top"><i class="fas fa-map-location-dot"></i><span class="tag">Web Map Application</span></div>
+          <h3>RYMEC Map: College Premises</h3>
+          <p class="project-desc">
+            <span class="short-text">A digital campus map that helps new visitors navigate the college (Jan – Feb 2023). </span>
+            <span class="more-text" hidden>Created using latitude and longitude coordinates, with a web-based navigation system to locate important campus areas and an interactive interface for smooth navigation. Includes location details for classrooms, departments, laboratories and other facilities.</span>
+            <button class="toggle-btn" aria-expanded="false">Read more</button>
+          </p>
+          <div class="stack"><span>Campus map</span><span>Navigation</span><span>Web interface</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT: email, LinkedIn and GitHub links. -->
+    <section id="contact">
+      <h2>Let's work together</h2>
+      <p class="lead center"><span data-role-only="ds">Open to entry-level roles in data analytics, data science and AI engineering.</span><span data-role-only="fs">Open to entry-level roles as a Python or Java full stack developer.</span></p>
+      <div class="contact-icons">
+        <a href="mailto:saisahana414@gmail.com" target="_blank" rel="noopener noreferrer"><i class="fas fa-envelope"></i>Email</a>
+        <a href="https://www.linkedin.com/in/saisahana" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i>LinkedIn</a>
+        <a href="https://github.com/Sahana-1302" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i>GitHub</a>
+      </div>
+    </section>
+    <!-- GAME: the dino runner. Drawn on a <canvas> by script.js (block 6). -->
+    <section id="runner">
+      <h2><span data-role-only="ds">Data dino run</span><span data-role-only="fs">Debug dino run</span></h2>
+      <p class="section-note"><span data-role-only="ds">The dino is cleaning a dataset: it jumps over nulls, loss spikes and outliers on its own.</span><span data-role-only="fs">The dino is debugging a server: it jumps over 404s, bugs and timeouts on its own.</span> Click the game or press Space to take over.</p>
+      <div class="runner-card">
+        <!-- The game canvas. tabindex="0" lets it receive keyboard focus (Space / Up arrow to jump). -->
+        <canvas id="dino" width="900" height="220" tabindex="0" role="img" aria-label="Endless runner: a dinosaur jumps over obstacles"></canvas>
+        <div class="runner-bar">
+          <span class="runner-status"><i></i><span id="runnerMode">Auto-play running</span></span>
+          <span class="btns">
+            <button type="button" id="runnerAuto">Take control</button>
+            <button type="button" id="runnerPause">Pause</button>
+          </span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2026 Sai Sahana. All rights reserved.</p>
+  </footer>
+
+  <!-- All behaviour lives in script.js (loaded last so the page above already exists). -->
+  <script src="script.js?v=4"></script>
+</body>
+</html>
