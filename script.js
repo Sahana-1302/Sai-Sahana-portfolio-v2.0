@@ -971,9 +971,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Per-mode page title and the job titles for the typing effect.
   const META = {
-    ds: { title: 'Syed Mohammed Mujahid | Data Science & AI Engineer',
+    ds: { title: 'Sai Sahana | Data Science & AI Engineer',
           roles: ['Data Analyst', 'Data Scientist', 'AI Engineer', 'Machine Learning Engineer', 'Prompt Engineer'] },
-    fs: { title: 'Syed Mohammed Mujahid | Python & Java Full Stack Developer',
+    fs: { title: 'Sai Sahana |  Full Stack Developer',
           roles: ['Full Stack Developer', 'Python Developer', 'Java Developer', 'Backend Engineer', 'Web Developer'] }
   };
 
